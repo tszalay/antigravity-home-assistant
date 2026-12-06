@@ -4,7 +4,7 @@ FROM ghcr.io/home-assistant/${BUILD_ARCH}-base-debian:bookworm
 LABEL \
     org.opencontainers.image.title="Home Assistant Add-on: Antigravity Terminal" \
     org.opencontainers.image.description="Google Antigravity CLI web terminal with Home Assistant harness for automations, dashboards, and diagnostics." \
-    org.opencontainers.image.source="https://github.com/assafmiron/antigravity-home-assistant" \
+    org.opencontainers.image.source="https://github.com/tszalay/antigravity-home-assistant" \
     org.opencontainers.image.licenses="MIT"
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -13,32 +13,44 @@ ARG BUILD_ARCH=amd64
 ARG TTYD_VERSION=1.7.7
 ARG HA_CLI_VERSION=4.32.0
 
-# Install core system utilities, Python, Node, jq, yq, tmux, git, sqlite3
+# Install core system utilities, Python, Node, jq, yq, tmux, git, sqlite3, USB/serial/camera tools & runtime libs
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
     bsdextrautils \
     ca-certificates \
     curl \
+    ffmpeg \
     git \
     jq \
     less \
+    libftdi1-2 \
+    libhidapi-hidraw0 \
+    libhidapi-libusb0 \
+    libusb-1.0-0 \
     locales \
     nano \
     nodejs \
     npm \
     openssh-client \
+    picocom \
     procps \
     python3 \
     python3-pip \
+    python3-serial \
     python3-venv \
     python3-yaml \
     ripgrep \
     sqlite3 \
     tmux \
     tzdata \
+    udev \
+    uhubctl \
     unzip \
+    usbutils \
+    v4l-utils \
     vim \
     wget \
+    xz-utils \
     && sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
     && locale-gen \
     && apt-get clean \

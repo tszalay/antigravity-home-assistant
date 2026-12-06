@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.6
+
+- **USB, Serial, Camera & Full Hardware Access (`config.yaml`)**:
+  - Enabled `usb`, `uart`, `udev`, `video`, `audio`, and `full_access` in `config.yaml` to support direct USB inspection, serial flashing/monitoring (e.g., Seeed Studio XIAO MG24), CMSIS-DAP HID/libusb probes, and USB V4L2 cameras.
+- **USB, Serial & Camera System Tooling (`Dockerfile`)**:
+  - Added `usbutils` (`lsusb`), `uhubctl`, `udev`, `picocom`, `python3-serial`, `xz-utils`, `v4l-utils` (`v4l2-ctl`), `ffmpeg`, and USB/HID/FTDI runtime libraries (`libusb-1.0-0`, `libhidapi-hidraw0`, `libhidapi-libusb0`, `libftdi1-2`).
+- **Persistent SSH Key Wiring (`00-setup-antigravity.sh`)**:
+  - Automatically symlinks `/root/.ssh` to `/homeassistant/.ssh` at container startup when present.
+
 ## 1.0.5
 
 - **50,000-Line Terminal Scrollback (`tmux` & Direct Sessions)**:

@@ -14,6 +14,12 @@ mkdir -p /data/.local/bin
 mkdir -p /data/backups
 mkdir -p /root/.local
 
+# Link /root/.ssh to persistent /homeassistant/.ssh if present
+if [ -d /homeassistant/.ssh ] && [ ! -L /root/.ssh ]; then
+    rm -rf /root/.ssh
+    ln -s /homeassistant/.ssh /root/.ssh
+fi
+
 # Link /root/.gemini and /root/.local/bin to persistent /data storage
 if [ ! -L /root/.gemini ]; then
     rm -rf /root/.gemini

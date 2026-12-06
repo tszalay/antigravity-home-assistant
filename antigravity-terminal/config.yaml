@@ -1,8 +1,8 @@
 name: Antigravity Terminal
-version: "1.0.5"
+version: "1.0.6"
 slug: antigravity_terminal
 description: "Google Antigravity CLI web terminal for Home Assistant — build automations, Lovelace dashboards, and troubleshoot issues directly in HA."
-url: "https://github.com/assafmiron/antigravity-home-assistant"
+url: "https://github.com/tszalay/antigravity-home-assistant"
 arch:
   - aarch64
   - amd64
@@ -16,6 +16,12 @@ panel_title: Antigravity
 homeassistant_api: true
 hassio_api: true
 hassio_role: manager
+usb: true
+uart: true
+udev: true
+video: true
+audio: true
+full_access: true
 map:
   - homeassistant_config:rw
   - app_config:rw
